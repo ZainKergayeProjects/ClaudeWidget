@@ -1,0 +1,628 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		APP001 /* ClaudeWidgetApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC001 /* ClaudeWidgetApp.swift */; };
+		APP002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC002 /* ContentView.swift */; };
+		APP003 /* UsageViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC003 /* UsageViewModel.swift */; };
+		APP004 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC004 /* OnboardingView.swift */; };
+		APP005 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC005 /* SettingsView.swift */; };
+		APP006 /* UsageDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC006 /* UsageDashboardView.swift */; };
+		APP101 /* UsageData.swift in Sources */ = {isa = PBXBuildFile; fileRef = SHR001 /* UsageData.swift */; };
+		APP102 /* OrganizationInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = SHR002 /* OrganizationInfo.swift */; };
+		APP103 /* APIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = SHR003 /* APIError.swift */; };
+		APP104 /* KeychainManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = SHR004 /* KeychainManager.swift */; };
+		APP105 /* SharedDataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = SHR005 /* SharedDataManager.swift */; };
+		APP106 /* ClaudeAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = SHR006 /* ClaudeAPIService.swift */; };
+		EMB001 /* ClaudeWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = PRD002 /* ClaudeWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		FRM001 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FRW001 /* WidgetKit.framework */; };
+		FRM002 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FRW002 /* SwiftUI.framework */; };
+		WGT001 /* ClaudeWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = WGT101 /* ClaudeWidgetBundle.swift */; };
+		WGT002 /* UsageWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = WGT102 /* UsageWidget.swift */; };
+		WGT003 /* UsageTimelineProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = WGT103 /* UsageTimelineProvider.swift */; };
+		WGT004 /* SmallWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = WGT104 /* SmallWidgetView.swift */; };
+		WGT005 /* MediumWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = WGT105 /* MediumWidgetView.swift */; };
+		WGT006 /* LargeWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = WGT106 /* LargeWidgetView.swift */; };
+		WGT201 /* UsageData.swift in Sources */ = {isa = PBXBuildFile; fileRef = SHR001 /* UsageData.swift */; };
+		WGT202 /* OrganizationInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = SHR002 /* OrganizationInfo.swift */; };
+		WGT203 /* APIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = SHR003 /* APIError.swift */; };
+		WGT204 /* KeychainManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = SHR004 /* KeychainManager.swift */; };
+		WGT205 /* SharedDataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = SHR005 /* SharedDataManager.swift */; };
+		WGT206 /* ClaudeAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = SHR006 /* ClaudeAPIService.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		PXY001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = PRJ001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = TGT002;
+			remoteInfo = ClaudeWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		CPY001 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				EMB001 /* ClaudeWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		ENT001 /* ClaudeWidgetApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ClaudeWidgetApp.entitlements; sourceTree = "<group>"; };
+		ENT002 /* ClaudeWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ClaudeWidgetExtension.entitlements; sourceTree = "<group>"; };
+		FRW001 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		FRW002 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		INF001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		INF002 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		PRD001 /* Claude Widget.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Claude Widget.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		PRD002 /* ClaudeWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ClaudeWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		SHR001 /* UsageData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageData.swift; sourceTree = "<group>"; };
+		SHR002 /* OrganizationInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrganizationInfo.swift; sourceTree = "<group>"; };
+		SHR003 /* APIError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIError.swift; sourceTree = "<group>"; };
+		SHR004 /* KeychainManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainManager.swift; sourceTree = "<group>"; };
+		SHR005 /* SharedDataManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedDataManager.swift; sourceTree = "<group>"; };
+		SHR006 /* ClaudeAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeAPIService.swift; sourceTree = "<group>"; };
+		SRC001 /* ClaudeWidgetApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeWidgetApp.swift; sourceTree = "<group>"; };
+		SRC002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		SRC003 /* UsageViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageViewModel.swift; sourceTree = "<group>"; };
+		SRC004 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		SRC005 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		SRC006 /* UsageDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageDashboardView.swift; sourceTree = "<group>"; };
+		WGT101 /* ClaudeWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeWidgetBundle.swift; sourceTree = "<group>"; };
+		WGT102 /* UsageWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageWidget.swift; sourceTree = "<group>"; };
+		WGT103 /* UsageTimelineProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageTimelineProvider.swift; sourceTree = "<group>"; };
+		WGT104 /* SmallWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmallWidgetView.swift; sourceTree = "<group>"; };
+		WGT105 /* MediumWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediumWidgetView.swift; sourceTree = "<group>"; };
+		WGT106 /* LargeWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LargeWidgetView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FBP001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FBP002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FRM001 /* WidgetKit.framework in Frameworks */,
+				FRM002 /* SwiftUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		GRP001 /* ClaudeWidgetApp */ = {
+			isa = PBXGroup;
+			children = (
+				SRC001 /* ClaudeWidgetApp.swift */,
+				SRC002 /* ContentView.swift */,
+				GRP004 /* ViewModels */,
+				GRP005 /* Views */,
+				ENT001 /* ClaudeWidgetApp.entitlements */,
+				INF001 /* Info.plist */,
+			);
+			path = ClaudeWidgetApp;
+			sourceTree = "<group>";
+		};
+		GRP002 /* ClaudeWidgetExtension */ = {
+			isa = PBXGroup;
+			children = (
+				WGT101 /* ClaudeWidgetBundle.swift */,
+				WGT102 /* UsageWidget.swift */,
+				WGT103 /* UsageTimelineProvider.swift */,
+				GRP006 /* Views */,
+				ENT002 /* ClaudeWidgetExtension.entitlements */,
+				INF002 /* Info.plist */,
+			);
+			path = ClaudeWidgetExtension;
+			sourceTree = "<group>";
+		};
+		GRP003 /* SharedKit */ = {
+			isa = PBXGroup;
+			children = (
+				GRP007 /* Models */,
+				GRP008 /* Services */,
+			);
+			path = SharedKit;
+			sourceTree = "<group>";
+		};
+		GRP004 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				SRC003 /* UsageViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		GRP005 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				SRC004 /* OnboardingView.swift */,
+				SRC005 /* SettingsView.swift */,
+				SRC006 /* UsageDashboardView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		GRP006 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				WGT104 /* SmallWidgetView.swift */,
+				WGT105 /* MediumWidgetView.swift */,
+				WGT106 /* LargeWidgetView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		GRP007 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				SHR001 /* UsageData.swift */,
+				SHR002 /* OrganizationInfo.swift */,
+				SHR003 /* APIError.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		GRP008 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				SHR004 /* KeychainManager.swift */,
+				SHR005 /* SharedDataManager.swift */,
+				SHR006 /* ClaudeAPIService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		GRP010 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				PRD001 /* Claude Widget.app */,
+				PRD002 /* ClaudeWidgetExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		GRP020 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				FRW001 /* WidgetKit.framework */,
+				FRW002 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		ROOT01 = {
+			isa = PBXGroup;
+			children = (
+				GRP001 /* ClaudeWidgetApp */,
+				GRP002 /* ClaudeWidgetExtension */,
+				GRP003 /* SharedKit */,
+				GRP010 /* Products */,
+				GRP020 /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		TGT001 /* Claude Widget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CFG001 /* Build configuration list for PBXNativeTarget "Claude Widget" */;
+			buildPhases = (
+				SBP001 /* Sources */,
+				FBP001 /* Frameworks */,
+				RBP001 /* Resources */,
+				CPY001 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DEP001 /* PBXTargetDependency */,
+			);
+			name = "Claude Widget";
+			productName = ClaudeWidget;
+			productReference = PRD001 /* Claude Widget.app */;
+			productType = "com.apple.product-type.application";
+		};
+		TGT002 /* ClaudeWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CFG002 /* Build configuration list for PBXNativeTarget "ClaudeWidgetExtension" */;
+			buildPhases = (
+				SBP002 /* Sources */,
+				FBP002 /* Frameworks */,
+				RBP002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ClaudeWidgetExtension;
+			productName = ClaudeWidgetExtension;
+			productReference = PRD002 /* ClaudeWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		PRJ001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					TGT001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					TGT002 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = CFG000 /* Build configuration list for PBXProject "ClaudeWidget" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = ROOT01;
+			productRefGroup = GRP010 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				TGT001 /* Claude Widget */,
+				TGT002 /* ClaudeWidgetExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		RBP001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		RBP002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		SBP001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				APP001 /* ClaudeWidgetApp.swift in Sources */,
+				APP002 /* ContentView.swift in Sources */,
+				APP003 /* UsageViewModel.swift in Sources */,
+				APP004 /* OnboardingView.swift in Sources */,
+				APP005 /* SettingsView.swift in Sources */,
+				APP006 /* UsageDashboardView.swift in Sources */,
+				APP101 /* UsageData.swift in Sources */,
+				APP102 /* OrganizationInfo.swift in Sources */,
+				APP103 /* APIError.swift in Sources */,
+				APP104 /* KeychainManager.swift in Sources */,
+				APP105 /* SharedDataManager.swift in Sources */,
+				APP106 /* ClaudeAPIService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		SBP002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				WGT001 /* ClaudeWidgetBundle.swift in Sources */,
+				WGT002 /* UsageWidget.swift in Sources */,
+				WGT003 /* UsageTimelineProvider.swift in Sources */,
+				WGT004 /* SmallWidgetView.swift in Sources */,
+				WGT005 /* MediumWidgetView.swift in Sources */,
+				WGT006 /* LargeWidgetView.swift in Sources */,
+				WGT201 /* UsageData.swift in Sources */,
+				WGT202 /* OrganizationInfo.swift in Sources */,
+				WGT203 /* APIError.swift in Sources */,
+				WGT204 /* KeychainManager.swift in Sources */,
+				WGT205 /* SharedDataManager.swift in Sources */,
+				WGT206 /* ClaudeAPIService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DEP001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = TGT002 /* ClaudeWidgetExtension */;
+			targetProxy = PXY001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		BLD001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		BLD002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		BLD003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ClaudeWidgetApp/ClaudeWidgetApp.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MMJD6CLKNQ;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ClaudeWidgetApp/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Claude Widget";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright 2024 croustibat. All rights reserved.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.croustibat.claudewidget;
+				PRODUCT_NAME = "Claude Widget";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		BLD004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ClaudeWidgetApp/ClaudeWidgetApp.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MMJD6CLKNQ;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ClaudeWidgetApp/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Claude Widget";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright 2024 croustibat. All rights reserved.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.croustibat.claudewidget;
+				PRODUCT_NAME = "Claude Widget";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		BLD005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = ClaudeWidgetExtension/ClaudeWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MMJD6CLKNQ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ClaudeWidgetExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Claude Widget";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright 2024 croustibat. All rights reserved.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.croustibat.claudewidget.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		BLD006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = ClaudeWidgetExtension/ClaudeWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MMJD6CLKNQ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ClaudeWidgetExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Claude Widget";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright 2024 croustibat. All rights reserved.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.croustibat.claudewidget.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		CFG000 /* Build configuration list for PBXProject "ClaudeWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BLD001 /* Debug */,
+				BLD002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CFG001 /* Build configuration list for PBXNativeTarget "Claude Widget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BLD003 /* Debug */,
+				BLD004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CFG002 /* Build configuration list for PBXNativeTarget "ClaudeWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BLD005 /* Debug */,
+				BLD006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = PRJ001 /* Project object */;
+}
