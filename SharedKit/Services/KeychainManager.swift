@@ -6,8 +6,8 @@ public final class KeychainManager: @unchecked Sendable {
 
     public static let shared = KeychainManager()
 
-    private let service = "com.croustibat.claudewidget.shared"
-    private let logger = Logger(subsystem: "com.croustibat.claudewidget", category: "Keychain")
+    private let service = "com.zainkergaye.claudewidget.shared"
+    private let logger = Logger(subsystem: "com.zainkergaye.claudewidget", category: "Keychain")
 
     private enum Keys {
         static let oauthToken = "oauth_token"

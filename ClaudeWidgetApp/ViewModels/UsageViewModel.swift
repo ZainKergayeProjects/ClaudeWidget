@@ -3,7 +3,7 @@ import SwiftUI
 import WidgetKit
 import os.log
 
-private let logger = Logger(subsystem: "com.croustibat.claudewidget", category: "ViewModel")
+private let logger = Logger(subsystem: "com.zainkergaye.claudewidget", category: "ViewModel")
 
 @MainActor
 class UsageViewModel: ObservableObject {

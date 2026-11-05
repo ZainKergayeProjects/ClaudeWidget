@@ -46,7 +46,7 @@ struct UsageWidgetEntryView: View {
             MediumWidgetView(data: data)
         case .systemLarge:
             LargeWidgetView(data: data)
-        @unknown default:
+        default:
             SmallWidgetView(data: data)
         }
     }

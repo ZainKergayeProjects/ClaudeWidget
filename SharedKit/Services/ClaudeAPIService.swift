@@ -1,7 +1,7 @@
 import Foundation
 import os.log
 
-private let logger = Logger(subsystem: "com.croustibat.claudewidget", category: "API")
+private let logger = Logger(subsystem: "com.zainkergaye.claudewidget", category: "API")
 
 public actor ClaudeAPIService {
 

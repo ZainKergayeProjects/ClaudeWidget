@@ -3,7 +3,7 @@ import SwiftUI
 import os.log
 import Security
 
-private let logger = Logger(subsystem: "com.croustibat.claudewidget", category: "Widget")
+private let logger = Logger(subsystem: "com.zainkergaye.claudewidget", category: "Widget")
 
 struct UsageTimelineProvider: TimelineProvider {
 

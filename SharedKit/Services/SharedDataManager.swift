@@ -2,13 +2,13 @@ import Foundation
 import WidgetKit
 import os.log
 
-private let logger = Logger(subsystem: "com.croustibat.claudewidget", category: "SharedData")
+private let logger = Logger(subsystem: "com.zainkergaye.claudewidget", category: "SharedData")
 
 public final class SharedDataManager: @unchecked Sendable {
 
     public static let shared = SharedDataManager()
 
-    private let suiteName = "group.com.croustibat.claudewidget"
+    private let suiteName = "group.com.zainkergaye.claudewidget"
     private let cachedDataKey = "cached_usage_data"
     private let configKey = "credentials_config"
     private let lastErrorKey = "last_error"
