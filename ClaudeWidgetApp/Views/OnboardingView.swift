@@ -72,6 +72,7 @@ struct OnboardingView: View {
         .onAppear {
             DispatchQueue.global(qos: .userInitiated).async {
                 let detected = KeychainManager.shared.getOwnCredentials() != nil
+                    || KeychainManager.shared.hasClaudeCodeCredentials()
                 DispatchQueue.main.async {
                     credentialsDetected = detected
                 }

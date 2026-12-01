@@ -81,6 +81,60 @@ public final class KeychainManager: @unchecked Sendable {
         return (sessionKey: sessionKey, organizationId: orgId)
     }
 
+    // MARK: - Claude Code CLI Credentials
+
+    /// Keychain service the Claude Code CLI stores its OAuth login under
+    private let claudeCodeService = "Claude Code-credentials"
+
+    /// Whether Claude Code has a login in the keychain. Reads attributes only,
+    /// so it never triggers a keychain access prompt.
+    public func hasClaudeCodeCredentials() -> Bool {
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: claudeCodeService,
+            kSecReturnAttributes as String: true,
+            kSecMatchLimit as String: kSecMatchLimitOne,
+            kSecUseDataProtectionKeychain as String: false
+        ]
+        var result: AnyObject?
+        return SecItemCopyMatching(query as CFDictionary, &result) == errSecSuccess
+    }
+
+    /// Read the Claude Code CLI OAuth login. macOS asks the user to allow access
+    /// the first time ("Always Allow" avoids future prompts).
+    public func getClaudeCodeCredentials() -> ClaudeCodeCredentials? {
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: claudeCodeService,
+            kSecReturnData as String: true,
+            kSecMatchLimit as String: kSecMatchLimitOne,
+            kSecUseDataProtectionKeychain as String: false
+        ]
+
+        var result: AnyObject?
+        let status = SecItemCopyMatching(query as CFDictionary, &result)
+        guard status == errSecSuccess, let data = result as? Data else {
+            logger.info("Claude Code credentials not readable (status=\(status))")
+            return nil
+        }
+
+        guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let oauth = json["claudeAiOauth"] as? [String: Any],
+              let accessToken = oauth["accessToken"] as? String, !accessToken.isEmpty else {
+            logger.error("Claude Code credentials have an unexpected format")
+            return nil
+        }
+
+        // expiresAt is milliseconds since epoch
+        let expiresAt = (oauth["expiresAt"] as? Double).map { Date(timeIntervalSince1970: $0 / 1000) }
+        logger.info("Found Claude Code credentials")
+        return ClaudeCodeCredentials(
+            accessToken: accessToken,
+            expiresAt: expiresAt,
+            subscriptionType: oauth["subscriptionType"] as? String
+        )
+    }
+
 
     // MARK: - Private Keychain Operations
 
@@ -160,6 +214,17 @@ public final class KeychainManager: @unchecked Sendable {
         // Also delete from data protection keychain
         query[kSecUseDataProtectionKeychain as String] = true
         SecItemDelete(query as CFDictionary)
+    }
+}
+
+public struct ClaudeCodeCredentials: Sendable {
+    public let accessToken: String
+    public let expiresAt: Date?
+    public let subscriptionType: String?
+
+    public var isExpired: Bool {
+        guard let expiresAt else { return false }
+        return Date() >= expiresAt
     }
 }
 

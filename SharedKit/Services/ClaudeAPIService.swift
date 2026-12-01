@@ -24,7 +24,12 @@ public actor ClaudeAPIService {
         var organizationId: String
         var token: String
 
-        if let config = SharedDataManager.shared.getConfig() {
+        if let config = SharedDataManager.shared.getConfig(), config.authMethod == .claudeCodeCLI {
+            guard let oauthToken = SharedDataManager.shared.getOAuthTokenForWidget() else {
+                throw APIError.noCredentials
+            }
+            return try await fetchOAuthUsage(token: oauthToken)
+        } else if let config = SharedDataManager.shared.getConfig() {
             organizationId = config.organizationId
             guard let authToken = getAuthToken(for: config.authMethod) else {
                 throw APIError.noCredentials
@@ -46,6 +51,20 @@ public actor ClaudeAPIService {
         request.addValue("application/json", forHTTPHeaderField: "Content-Type")
         request.addValue("2024-01-01", forHTTPHeaderField: "anthropic-version")
 
+        return try await perform(request)
+    }
+
+    /// Usage for a Claude Code CLI login (the same endpoint Claude Code's /usage uses)
+    private func fetchOAuthUsage(token: String) async throws -> UsageData {
+        var request = URLRequest(url: URL(string: "\(baseURL)/api/oauth/usage")!)
+        request.httpMethod = "GET"
+        request.addValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        request.addValue("oauth-2025-04-20", forHTTPHeaderField: "anthropic-beta")
+
+        return try await perform(request)
+    }
+
+    private func perform(_ request: URLRequest) async throws -> UsageData {
         do {
             let (data, response) = try await session.data(for: request)
 

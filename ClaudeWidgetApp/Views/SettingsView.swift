@@ -64,7 +64,7 @@ struct SettingsView: View {
                                 .font(.headline)
                         }
 
-                        Text("Detect previously saved credentials automatically.")
+                        Text("Use your Claude Code CLI login, or credentials you saved before.")
                             .font(.caption)
                             .foregroundStyle(.secondary)
 
@@ -225,8 +225,11 @@ struct SettingsView: View {
 
     private func detectExistingCredentials() {
         detectionStatus = .checking
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-            if viewModel.detectExistingCredentials() {
+        Task {
+            if await viewModel.connectClaudeCode() {
+                detectionStatus = .found
+                dismiss()
+            } else if viewModel.detectExistingCredentials() {
                 detectionStatus = .found
             } else {
                 detectionStatus = .notFound

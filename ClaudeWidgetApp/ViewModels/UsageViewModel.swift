@@ -73,6 +73,20 @@ class UsageViewModel: ObservableObject {
         isLoading = true
         error = nil
 
+        // Claude Code refreshes its own token, so pick up the latest one each time
+        if SharedDataManager.shared.getConfig()?.authMethod == .claudeCodeCLI {
+            guard let creds = await syncClaudeCodeToken() else {
+                error = "Couldn't read your Claude Code login. Run `claude` in Terminal to sign in."
+                isLoading = false
+                return
+            }
+            if creds.isExpired {
+                error = "Your Claude Code login has expired. Run `claude` in Terminal to refresh it."
+                isLoading = false
+                return
+            }
+        }
+
         do {
             usageData = try await ClaudeAPIService.shared.fetchAndCache()
         } catch let apiError {
@@ -122,6 +136,36 @@ class UsageViewModel: ObservableObject {
             self.error = error.localizedDescription
             return false
         }
+    }
+
+    /// Connect using the Claude Code CLI login from the keychain
+    func connectClaudeCode() async -> Bool {
+        guard await syncClaudeCodeToken() != nil else {
+            logger.info("Claude Code credentials not available")
+            return false
+        }
+
+        SharedDataManager.shared.saveConfig(CredentialsConfig(organizationId: "", authMethod: .claudeCodeCLI))
+        authMethod = .claudeCodeCLI
+        organizationId = ""
+        isConfigured = true
+
+        await refreshUsage()
+        WidgetCenter.shared.reloadAllTimelines()
+        return true
+    }
+
+    /// Copy the current Claude Code token to where the widget can read it.
+    /// Runs off the main thread because macOS may show a keychain access prompt.
+    private func syncClaudeCodeToken() async -> ClaudeCodeCredentials? {
+        let creds = await Task.detached {
+            KeychainManager.shared.getClaudeCodeCredentials()
+        }.value
+        guard let creds else { return nil }
+
+        try? KeychainManager.shared.saveOAuthToken(creds.accessToken)
+        SharedDataManager.shared.saveOAuthTokenForWidget(creds.accessToken)
+        return creds
     }
 
     func detectExistingCredentials() -> Bool {

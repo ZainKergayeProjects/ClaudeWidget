@@ -8,7 +8,7 @@ public final class SharedDataManager: @unchecked Sendable {
 
     public static let shared = SharedDataManager()
 
-    private let suiteName = "group.com.zainkergaye.claudewidget"
+    private let suiteName = "BRD7H5ZT36.com.zainkergaye.claudewidget"
     private let cachedDataKey = "cached_usage_data"
     private let configKey = "credentials_config"
     private let lastErrorKey = "last_error"
