@@ -138,6 +138,27 @@ public final class KeychainManager: @unchecked Sendable {
 
     // MARK: - Private Keychain Operations
 
+    // Items live in the data protection keychain under the shared access group
+    // declared in both targets' entitlements (the default group when
+    // kSecAttrAccessGroup is omitted), so the app and the widget can read them
+    // without a password prompt. The legacy file-based login keychain ties items
+    // to the creating binary's code signature, which made the widget prompt on
+    // every refresh.
+
+    /// Widget extensions must never touch the legacy keychain: any read there prompts.
+    private var isAppExtension: Bool {
+        Bundle.main.bundleURL.pathExtension == "appex"
+    }
+
+    private func baseQuery(key: String) -> [String: Any] {
+        [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: key,
+            kSecUseDataProtectionKeychain as String: true
+        ]
+    }
+
     private func save(key: String, value: String) throws {
         guard let data = value.data(using: .utf8) else {
             throw KeychainError.encodingFailed
@@ -145,17 +166,9 @@ public final class KeychainManager: @unchecked Sendable {
 
         delete(key: key)
 
-        var query: [String: Any] = [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: service,
-            kSecAttrAccount as String: key,
-            kSecValueData as String: data,
-            kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock
-        ]
-
-        // Try to use shared access - use data protection keychain set to false
-        // This stores in the login keychain which is more accessible
-        query[kSecUseDataProtectionKeychain as String] = false
+        var query = baseQuery(key: key)
+        query[kSecValueData as String] = data
+        query[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
 
         let status = SecItemAdd(query as CFDictionary, nil)
         logger.info("Keychain save for \(key): status=\(status)")
@@ -166,54 +179,59 @@ public final class KeychainManager: @unchecked Sendable {
     }
 
     private func get(key: String) -> String? {
-        // First try without data protection keychain (login keychain)
-        var query: [String: Any] = [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: service,
-            kSecAttrAccount as String: key,
-            kSecReturnData as String: true,
-            kSecMatchLimit as String: kSecMatchLimitOne,
-            kSecUseDataProtectionKeychain as String: false
-        ]
+        var query = baseQuery(key: key)
+        query[kSecReturnData as String] = true
+        query[kSecMatchLimit as String] = kSecMatchLimitOne
 
         var result: AnyObject?
-        var status = SecItemCopyMatching(query as CFDictionary, &result)
+        let status = SecItemCopyMatching(query as CFDictionary, &result)
 
         if status == errSecSuccess,
            let data = result as? Data,
            let value = String(data: data, encoding: .utf8) {
-            logger.info("Found \(key) in login keychain")
             return value
         }
 
-        // Fallback: try with data protection keychain
-        query[kSecUseDataProtectionKeychain as String] = true
-        status = SecItemCopyMatching(query as CFDictionary, &result)
-
-        if status == errSecSuccess,
-           let data = result as? Data,
-           let value = String(data: data, encoding: .utf8) {
-            logger.info("Found \(key) in data protection keychain")
-            return value
+        if !isAppExtension, let migrated = migrateFromLegacyKeychain(key: key) {
+            return migrated
         }
 
         logger.info("Keychain get for \(key): not found (status=\(status))")
         return nil
     }
 
-    private func delete(key: String) {
-        // Delete from login keychain
-        var query: [String: Any] = [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: service,
-            kSecAttrAccount as String: key,
-            kSecUseDataProtectionKeychain as String: false
-        ]
-        SecItemDelete(query as CFDictionary)
+    /// Moves an item saved by older builds from the login keychain into the
+    /// data protection keychain. Runs only in the main app.
+    private func migrateFromLegacyKeychain(key: String) -> String? {
+        var query = baseQuery(key: key)
+        query[kSecUseDataProtectionKeychain as String] = false
+        query[kSecReturnData as String] = true
+        query[kSecMatchLimit as String] = kSecMatchLimitOne
 
-        // Also delete from data protection keychain
-        query[kSecUseDataProtectionKeychain as String] = true
-        SecItemDelete(query as CFDictionary)
+        var result: AnyObject?
+        guard SecItemCopyMatching(query as CFDictionary, &result) == errSecSuccess,
+              let data = result as? Data,
+              let value = String(data: data, encoding: .utf8) else {
+            return nil
+        }
+
+        do {
+            try save(key: key, value: value)
+            logger.info("Migrated \(key) from login keychain")
+        } catch {
+            logger.error("Failed to migrate \(key): \(error.localizedDescription)")
+        }
+        return value
+    }
+
+    private func delete(key: String) {
+        SecItemDelete(baseQuery(key: key) as CFDictionary)
+
+        if !isAppExtension {
+            var legacy = baseQuery(key: key)
+            legacy[kSecUseDataProtectionKeychain as String] = false
+            SecItemDelete(legacy as CFDictionary)
+        }
     }
 }
 
