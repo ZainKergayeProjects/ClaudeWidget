@@ -100,21 +100,15 @@ public final class KeychainManager: @unchecked Sendable {
         return SecItemCopyMatching(query as CFDictionary, &result) == errSecSuccess
     }
 
-    /// Read the Claude Code CLI OAuth login. macOS asks the user to allow access
-    /// the first time ("Always Allow" avoids future prompts).
+    /// Read the Claude Code CLI OAuth login.
+    ///
+    /// Claude Code writes this item with /usr/bin/security, so the item's access
+    /// list trusts only that tool and its partition list only Apple tools. Reading
+    /// it with SecItemCopyMatching asks for the keychain password on every read,
+    /// and Claude Code resets the access list whenever it renews its token. Reading
+    /// through the same tool passes both checks without a prompt.
     public func getClaudeCodeCredentials() -> ClaudeCodeCredentials? {
-        let query: [String: Any] = [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: claudeCodeService,
-            kSecReturnData as String: true,
-            kSecMatchLimit as String: kSecMatchLimitOne,
-            kSecUseDataProtectionKeychain as String: false
-        ]
-
-        var result: AnyObject?
-        let status = SecItemCopyMatching(query as CFDictionary, &result)
-        guard status == errSecSuccess, let data = result as? Data else {
-            logger.info("Claude Code credentials not readable (status=\(status))")
+        guard let data = readWithSecurityTool(service: claudeCodeService) else {
             return nil
         }
 
@@ -135,6 +129,36 @@ public final class KeychainManager: @unchecked Sendable {
         )
     }
 
+
+    /// Runs `security find-generic-password -w` and returns the password data.
+    private func readWithSecurityTool(service: String) -> Data? {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/security")
+        process.arguments = ["find-generic-password", "-s", service, "-w"]
+        let stdout = Pipe()
+        process.standardOutput = stdout
+        process.standardError = FileHandle.nullDevice
+
+        do {
+            try process.run()
+        } catch {
+            logger.error("Failed to run security tool: \(error.localizedDescription, privacy: .public)")
+            return nil
+        }
+        let output = stdout.fileHandleForReading.readDataToEndOfFile()
+        process.waitUntilExit()
+
+        guard process.terminationStatus == 0 else {
+            logger.info("\(service, privacy: .public) not readable (exit=\(process.terminationStatus))")
+            return nil
+        }
+        // -w prints the password followed by a newline
+        guard let text = String(data: output, encoding: .utf8)?
+            .trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty else {
+            return nil
+        }
+        return Data(text.utf8)
+    }
 
     // MARK: - Private Keychain Operations
 
