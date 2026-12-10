@@ -1,4 +1,5 @@
 import Foundation
+import ServiceManagement
 import SwiftUI
 import WidgetKit
 import os.log
@@ -11,6 +12,7 @@ class UsageViewModel: ObservableObject {
     @Published var isLoading = false
     @Published var error: String?
     @Published var isConfigured = false
+    @Published var launchAtLogin = SMAppService.mainApp.status == .enabled
 
     // Configuration
     @Published var organizationId: String = ""
@@ -23,6 +25,7 @@ class UsageViewModel: ObservableObject {
         logger.info("UsageViewModel init started")
         checkConfiguration()
         loadCachedData()
+        enableLaunchAtLoginOnFirstRun()
         startAutoRefresh()
         logger.info("UsageViewModel init completed")
     }
@@ -44,6 +47,31 @@ class UsageViewModel: ObservableObject {
                 await self.refreshUsage()
             }
         }
+    }
+
+    // MARK: - Launch at Login
+
+    private static let launchAtLoginSetUpKey = "launch_at_login_set_up"
+
+    /// The widget only gets fresh Claude Code tokens while the app runs,
+    /// so open at login by default. Done once, so turning it off sticks.
+    private func enableLaunchAtLoginOnFirstRun() {
+        guard !UserDefaults.standard.bool(forKey: Self.launchAtLoginSetUpKey) else { return }
+        setLaunchAtLogin(true)
+        UserDefaults.standard.set(true, forKey: Self.launchAtLoginSetUpKey)
+    }
+
+    func setLaunchAtLogin(_ enabled: Bool) {
+        do {
+            if enabled {
+                try SMAppService.mainApp.register()
+            } else {
+                try SMAppService.mainApp.unregister()
+            }
+        } catch {
+            logger.error("Failed to update launch at login: \(error.localizedDescription, privacy: .public)")
+        }
+        launchAtLogin = SMAppService.mainApp.status == .enabled
     }
 
     func checkConfiguration() {

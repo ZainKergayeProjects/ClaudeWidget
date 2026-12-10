@@ -138,6 +138,21 @@ struct SettingsView: View {
                     .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 16))
                     .padding(.horizontal, 20)
 
+                    // General
+                    VStack(alignment: .leading, spacing: 6) {
+                        Toggle("Open at login", isOn: Binding(
+                            get: { viewModel.launchAtLogin },
+                            set: { viewModel.setLaunchAtLogin($0) }
+                        ))
+                        .font(.headline)
+                        Text("Keeps the widget's data fresh. Claude Code logins expire within hours.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(16)
+                    .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 16))
+                    .padding(.horizontal, 20)
+
                     // Error
                     if let error = viewModel.error {
                         HStack(spacing: 8) {
